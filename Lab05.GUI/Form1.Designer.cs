@@ -42,8 +42,9 @@
             this.btnBrowse = new System.Windows.Forms.Button();
             this.btnAdd = new System.Windows.Forms.Button();
             this.btnDelete = new System.Windows.Forms.Button();
+            this.btnCancel = new System.Windows.Forms.Button();
             this.dgvStudents = new System.Windows.Forms.DataGridView();
-            this.chkChuaCoChuyenNganh = new System.Windows.Forms.CheckBox();
+            this.chkUnregisterMajor = new System.Windows.Forms.CheckBox();
             this.menuStrip1 = new System.Windows.Forms.MenuStrip();
             this.chucNangToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             ((System.ComponentModel.ISupportInitialize)(this.picAvatar)).BeginInit();
@@ -181,7 +182,7 @@
             this.btnAdd.Click += new System.EventHandler(this.btnAdd_Click);
             // 
             // btnDelete
-            // 
+            //
             this.btnDelete.Location = new System.Drawing.Point(253, 418);
             this.btnDelete.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.btnDelete.Name = "btnDelete";
@@ -190,6 +191,17 @@
             this.btnDelete.Text = "Delete";
             this.btnDelete.UseVisualStyleBackColor = true;
             this.btnDelete.Click += new System.EventHandler(this.btnDelete_Click);
+            //
+            // btnCancel
+            //
+            this.btnCancel.Location = new System.Drawing.Point(373, 418);
+            this.btnCancel.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.btnCancel.Name = "btnCancel";
+            this.btnCancel.Size = new System.Drawing.Size(100, 28);
+            this.btnCancel.TabIndex = 14;
+            this.btnCancel.Text = "Quay lại";
+            this.btnCancel.UseVisualStyleBackColor = true;
+            this.btnCancel.Click += new System.EventHandler(this.btnCancel_Click);
             // 
             // dgvStudents
             // 
@@ -202,18 +214,18 @@
             this.dgvStudents.Size = new System.Drawing.Size(600, 308);
             this.dgvStudents.TabIndex = 14;
             this.dgvStudents.CellClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dgvStudents_CellClick);
-            // 
-            // chkChuaCoChuyenNganh
-            // 
-            this.chkChuaCoChuyenNganh.AutoSize = true;
-            this.chkChuaCoChuyenNganh.Location = new System.Drawing.Point(800, 117);
-            this.chkChuaCoChuyenNganh.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
-            this.chkChuaCoChuyenNganh.Name = "chkChuaCoChuyenNganh";
-            this.chkChuaCoChuyenNganh.Size = new System.Drawing.Size(197, 20);
-            this.chkChuaCoChuyenNganh.TabIndex = 15;
-            this.chkChuaCoChuyenNganh.Text = "Chưa đăng ký chuyên ngành";
-            this.chkChuaCoChuyenNganh.UseVisualStyleBackColor = true;
-            this.chkChuaCoChuyenNganh.CheckedChanged += new System.EventHandler(this.chkChuaCoChuyenNganh_CheckedChanged);
+            //
+            // chkUnregisterMajor
+            //
+            this.chkUnregisterMajor.AutoSize = true;
+            this.chkUnregisterMajor.Location = new System.Drawing.Point(800, 117);
+            this.chkUnregisterMajor.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.chkUnregisterMajor.Name = "chkUnregisterMajor";
+            this.chkUnregisterMajor.Size = new System.Drawing.Size(197, 20);
+            this.chkUnregisterMajor.TabIndex = 15;
+            this.chkUnregisterMajor.Text = "Chưa đăng ký chuyên ngành";
+            this.chkUnregisterMajor.UseVisualStyleBackColor = true;
+            this.chkUnregisterMajor.CheckedChanged += new System.EventHandler(this.chkUnregisterMajor_CheckedChanged);
             // 
             // menuStrip1
             // 
@@ -226,9 +238,26 @@
             this.menuStrip1.Size = new System.Drawing.Size(1067, 28);
             this.menuStrip1.TabIndex = 16;
             this.menuStrip1.Text = "menuStrip1";
-            // 
+            //
+            // dangKyChuyenNganhToolStripMenuItem
+            //
+            this.dangKyChuyenNganhToolStripMenuItem.Name = "dangKyChuyenNganhToolStripMenuItem";
+            this.dangKyChuyenNganhToolStripMenuItem.Size = new System.Drawing.Size(180, 24);
+            this.dangKyChuyenNganhToolStripMenuItem.Text = "Đăng ký chuyên ngành";
+            this.dangKyChuyenNganhToolStripMenuItem.Click += new System.EventHandler(this.dangKyChuyenNganhToolStripMenuItem_Click);
+            //
+            // xuatBaoCaoToolStripMenuItem
+            //
+            this.xuatBaoCaoToolStripMenuItem.Name = "xuatBaoCaoToolStripMenuItem";
+            this.xuatBaoCaoToolStripMenuItem.Size = new System.Drawing.Size(180, 24);
+            this.xuatBaoCaoToolStripMenuItem.Text = "Xuất báo cáo";
+            this.xuatBaoCaoToolStripMenuItem.Click += new System.EventHandler(this.xuatBaoCaoToolStripMenuItem_Click);
+            //
             // chucNangToolStripMenuItem
-            // 
+            //
+            this.chucNangToolStripMenuItem.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
+            this.dangKyChuyenNganhToolStripMenuItem,
+            this.xuatBaoCaoToolStripMenuItem});
             this.chucNangToolStripMenuItem.Name = "chucNangToolStripMenuItem";
             this.chucNangToolStripMenuItem.Size = new System.Drawing.Size(96, 24);
             this.chucNangToolStripMenuItem.Text = "Chức Năng";
@@ -238,8 +267,9 @@
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(1067, 492);
-            this.Controls.Add(this.chkChuaCoChuyenNganh);
+            this.Controls.Add(this.chkUnregisterMajor);
             this.Controls.Add(this.dgvStudents);
+            this.Controls.Add(this.btnCancel);
             this.Controls.Add(this.btnDelete);
             this.Controls.Add(this.btnAdd);
             this.Controls.Add(this.btnBrowse);
@@ -260,6 +290,7 @@
             this.Name = "Form1";
             this.Text = "Quản Lý Sinh Viên";
             this.Load += new System.EventHandler(this.Form1_Load);
+            this.FormClosing += new System.Windows.Forms.FormClosingEventHandler(this.Form1_FormClosing);
             ((System.ComponentModel.ISupportInitialize)(this.picAvatar)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.dgvStudents)).EndInit();
             this.menuStrip1.ResumeLayout(false);
@@ -285,10 +316,13 @@
         private System.Windows.Forms.Button btnBrowse;
         private System.Windows.Forms.Button btnAdd;
         private System.Windows.Forms.Button btnDelete;
+        private System.Windows.Forms.Button btnCancel;
         private System.Windows.Forms.DataGridView dgvStudents;
-        private System.Windows.Forms.CheckBox chkChuaCoChuyenNganh;
+        private System.Windows.Forms.CheckBox chkUnregisterMajor;
         private System.Windows.Forms.MenuStrip menuStrip1;
         private System.Windows.Forms.ToolStripMenuItem chucNangToolStripMenuItem;
+        private System.Windows.Forms.ToolStripMenuItem dangKyChuyenNganhToolStripMenuItem;
+        private System.Windows.Forms.ToolStripMenuItem xuatBaoCaoToolStripMenuItem;
     }
 }
 

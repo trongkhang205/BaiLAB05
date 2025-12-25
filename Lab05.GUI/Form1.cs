@@ -30,7 +30,7 @@ namespace Lab05.GUI
             LoadStudents();
             
             // Đăng ký sự kiện cho checkbox
-            chkChuaCoChuyenNganh.CheckedChanged += chkUnregisterMajor_CheckedChanged;
+            chkUnregisterMajor.CheckedChanged += chkUnregisterMajor_CheckedChanged;
         }
 
         private void LoadFaculties()
@@ -59,26 +59,53 @@ namespace Lab05.GUI
             try
             {
                 // Lấy danh sách sinh viên từ CSDL
-                var students = chkChuaCoChuyenNganh.Checked ? 
-                    studentService.GetStudentsWithoutMajor() : 
+                var students = chkUnregisterMajor.Checked ?
+                    studentService.GetAllHasNoMajor() :
                     studentService.GetAll();
-                
+
                 // Fill vào DataGridView
-                dgvStudents.DataSource = students;
-                
-                // Cấu hình hiển thị cột
-                if (dgvStudents.Columns.Count > 0)
-                {
-                    dgvStudents.Columns["StudentID"].HeaderText = "MSSV";
-                    dgvStudents.Columns["StudentName"].HeaderText = "Họ Tên";
-                    dgvStudents.Columns["FacultyID"].HeaderText = "Mã Khoa";
-                    dgvStudents.Columns["MajorID"].HeaderText = "Mã Chuyên Ngành";
-                    dgvStudents.Columns["AverageScore"].HeaderText = "Điểm TB";
-                }
+                BindGrid(students);
             }
             catch (Exception ex)
             {
                 MessageBox.Show("Lỗi load dữ liệu: " + ex.Message);
+            }
+        }
+
+        private void BindGrid(List<Student> listStudent)
+        {
+            dgvStudents.Rows.Clear();
+            foreach (var item in listStudent)
+            {
+                int index = dgvStudents.Rows.Add();
+                dgvStudents.Rows[index].Cells[0].Value = item.StudentID;
+                dgvStudents.Rows[index].Cells[1].Value = item.FullName;
+                if (item.Faculty != null)
+                    dgvStudents.Rows[index].Cells[2].Value = item.Faculty.FacultyName;
+                dgvStudents.Rows[index].Cells[3].Value = item.AverageScore + "";
+                if (item.Major != null)
+                    dgvStudents.Rows[index].Cells[4].Value = item.Major.Name + "";
+                ShowAvatar(item.Avatar);
+            }
+        }
+
+        private void ShowAvatar(string avatarFileName)
+        {
+            if (!string.IsNullOrEmpty(avatarFileName))
+            {
+                string imagePath = Path.Combine(Application.StartupPath, "Images", avatarFileName);
+                if (File.Exists(imagePath))
+                {
+                    picAvatar.Image = Image.FromFile(imagePath);
+                }
+                else
+                {
+                    picAvatar.Image = null;
+                }
+            }
+            else
+            {
+                picAvatar.Image = null;
             }
         }
 
@@ -126,21 +153,26 @@ namespace Lab05.GUI
                 var student = new Student
                 {
                     StudentID = studentId,
-                    StudentName = txtHoTen.Text,
+                    FullName = txtHoTen.Text,
                     FacultyID = (int)cmbKhoa.SelectedValue,
-                    MajorID = 0, // Mặc định chưa có chuyên ngành
-                    AverageScore = score
+                    MajorID = null, // Mặc định chưa có chuyên ngành
+                    AverageScore = score,
+                    Avatar = null
                 };
 
+                // Xử lý lưu avatar
                 if (!string.IsNullOrEmpty(selectedImagePath))
                 {
                     string imagesDir = Path.Combine(Application.StartupPath, "Images");
                     if (!Directory.Exists(imagesDir))
                         Directory.CreateDirectory(imagesDir);
-                        
+
                     string fileName = student.StudentID + Path.GetExtension(selectedImagePath);
                     string destPath = Path.Combine(imagesDir, fileName);
                     File.Copy(selectedImagePath, destPath, true);
+
+                    // Lưu tên file vào database
+                    student.Avatar = fileName;
                 }
 
                 studentService.InsertUpdate(student);
@@ -173,27 +205,25 @@ namespace Lab05.GUI
         {
             if (e.RowIndex >= 0)
             {
-                var student = (Student)dgvStudents.Rows[e.RowIndex].DataBoundItem;
-                txtMSSV.Text = student.StudentID.ToString();
-                txtMSSV.Tag = student.StudentID;
-                txtHoTen.Text = student.StudentName;
-                cmbKhoa.SelectedValue = student.FacultyID;
-                txtDTB.Text = student.AverageScore.ToString();
+                // Lấy StudentID từ cột đầu tiên
+                int studentId = Convert.ToInt32(dgvStudents.Rows[e.RowIndex].Cells[0].Value);
+                var student = studentService.FindById(studentId);
 
-                // Load avatar
-                string imagePath = Path.Combine(Application.StartupPath, "Images", student.StudentID + ".jpg");
-                if (File.Exists(imagePath))
+                if (student != null)
                 {
-                    picAvatar.Image = Image.FromFile(imagePath);
-                }
-                else
-                {
-                    picAvatar.Image = null;
+                    txtMSSV.Text = student.StudentID.ToString();
+                    txtMSSV.Tag = student.StudentID;
+                    txtHoTen.Text = student.FullName;
+                    cmbKhoa.SelectedValue = student.FacultyID;
+                    txtDTB.Text = student.AverageScore.ToString();
+
+                    // Load avatar từ database
+                    ShowAvatar(student.Avatar);
                 }
             }
         }
 
-        private void chkChuaCoChuyenNganh_CheckedChanged(object sender, EventArgs e)
+        private void chkUnregisterMajor_CheckedChanged(object sender, EventArgs e)
         {
             LoadStudents();
         }
@@ -211,6 +241,84 @@ namespace Lab05.GUI
             txtDTB.Text = "";
             picAvatar.Image = null;
             selectedImagePath = "";
+        }
+
+        private void dangKyChuyenNganhToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            frmRegister frm = new frmRegister();
+            frm.ShowDialog();
+            // Refresh lại danh sách sau khi đăng ký
+            LoadStudents();
+        }
+
+        private void btnCancel_Click(object sender, EventArgs e)
+        {
+            ClearForm();
+            MessageBox.Show("Đã reset form!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
+        }
+
+        private void xuatBaoCaoToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            try
+            {
+                // Lấy danh sách sinh viên hiện tại (đã lọc theo checkbox)
+                var students = chkUnregisterMajor.Checked ?
+                    studentService.GetAllHasNoMajor() :
+                    studentService.GetAll();
+
+                if (students.Count == 0)
+                {
+                    MessageBox.Show("Không có dữ liệu để xuất báo cáo!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    return;
+                }
+
+                // Tạo SaveFileDialog để chọn nơi lưu file
+                SaveFileDialog saveFileDialog = new SaveFileDialog();
+                saveFileDialog.Filter = "CSV files (*.csv)|*.csv|All files (*.*)|*.*";
+                saveFileDialog.FileName = $"BaoCaoSinhVien_{DateTime.Now:yyyyMMdd_HHmmss}.csv";
+                saveFileDialog.Title = "Chọn nơi lưu báo cáo";
+
+                if (saveFileDialog.ShowDialog() == DialogResult.OK)
+                {
+                    // Xuất dữ liệu ra file CSV
+                    ExportToCSV(students, saveFileDialog.FileName);
+                    MessageBox.Show($"Đã xuất báo cáo thành công!\nĐường dẫn: {saveFileDialog.FileName}",
+                                  "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show($"Lỗi khi xuất báo cáo: {ex.Message}", "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+        }
+
+        private void ExportToCSV(List<Student> students, string filePath)
+        {
+            using (StreamWriter writer = new StreamWriter(filePath, false, Encoding.UTF8))
+            {
+                // Ghi header
+                writer.WriteLine("MSSV,Họ Tên,Khoa,Chuyên ngành,Điểm TB");
+
+                // Ghi dữ liệu
+                foreach (var student in students)
+                {
+                    string facultyName = student.Faculty?.FacultyName ?? "N/A";
+                    string majorName = student.Major?.Name ?? "Chưa có chuyên ngành";
+                    string line = $"{student.StudentID},\"{student.FullName}\",\"{facultyName}\",\"{majorName}\",{student.AverageScore}";
+                    writer.WriteLine(line);
+                }
+            }
+        }
+
+        private void Form1_FormClosing(object sender, FormClosingEventArgs e)
+        {
+            var result = MessageBox.Show("Bạn có chắc muốn thoát ứng dụng?", "Xác nhận thoát",
+                                       MessageBoxButtons.YesNo, MessageBoxIcon.Question);
+
+            if (result == DialogResult.No)
+            {
+                e.Cancel = true; // Hủy việc đóng form
+            }
         }
     }
 }

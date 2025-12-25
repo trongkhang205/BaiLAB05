@@ -1,6 +1,7 @@
 using Lab05.DAL.Entities;
 using System.Collections.Generic;
 using System.Linq;
+using System.Data.Entity;
 
 namespace Lab05.BUS
 {
@@ -10,17 +11,19 @@ namespace Lab05.BUS
 
         public List<Student> GetAll()
         {
-            return context.Students.ToList();
+            return context.Students.Include(s => s.Faculty).Include(s => s.Major).ToList();
         }
 
-        public List<Student> GetStudentsWithoutMajor()
+        public List<Student> GetAllHasNoMajor()
         {
-            return context.Students.Where(s => s.MajorID == 0).ToList();
+            return context.Students.Include(s => s.Faculty).Include(s => s.Major)
+                                  .Where(s => s.MajorID == null).ToList();
         }
 
         public Student FindById(int studentId)
         {
-            return context.Students.FirstOrDefault(x => x.StudentID == studentId);
+            return context.Students.Include(s => s.Faculty).Include(s => s.Major)
+                                  .FirstOrDefault(x => x.StudentID == studentId);
         }
 
         public void InsertUpdate(Student student)
@@ -32,10 +35,11 @@ namespace Lab05.BUS
             }
             else
             {
-                existing.StudentName = student.StudentName;
+                existing.FullName = student.FullName;
                 existing.FacultyID = student.FacultyID;
                 existing.MajorID = student.MajorID;
                 existing.AverageScore = student.AverageScore;
+                existing.Avatar = student.Avatar;
             }
             context.SaveChanges();
         }

@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!--
+    Microsoft ResX Schema
+
+    Version 2.0
+
+    The primary goals of this ResX schema is to allow a simple internationalizable
+    list of localizable strings.  By defining a set of keys in the resx schema, it is
+    possible to have the schema serve as a de facto XSD for the resx file format.
+    The schema itself is an evolving thing, and we should expect it to change over
+    time as we learn more about how internationalizable a single resx file can be.
+
+    This schema should eventually serve as the resx file format XSD, but it is not
+    yet complete.
+
+    There are several goals of this schema:
+    1) Provide a type safe way to add strings to a resx file.
+    2) Provide a way for the resx file to be a self describing document.
+    3) Provide a way for the resx file to be a template for generating code.
+    4) Provide a way for the resx file to be a template for generating XSDs.
+
+    The schema currently defines the following types:
+    - Strings
+    - Int32
+    - Boolean
+    - ResXFileRef
+    - ResXDataNode
+
+    A ResXDataNode has the following properties:
+    1) Name - the key used to identify the node.
+    2) Value - the value of the node.
+    3) Comment - a comment associated with the node.
+    4) Type - the fully qualified type name of the value.
+    5) MimeType - the mime type of the value (used for binary data).
+
+    The schema is designed to be extensible, so it is possible to add new types
+    in the future.
+
+    The following is an example of a resx file:
+
+    <?xml version="1.0" encoding="utf-8"?>
+    <root>
+      <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="http://schemas.microsoft.com/WinForms/2008/cultures">
+        <xsd:element name="root" msdata:IsDataSet="true">
+          <xsd:complexType>
+            <xsd:choice maxOccurs="unbounded">
+              <xsd:element name="data">
+                <xsd:complexType>
+                  <xsd:sequence>
+                    <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                    <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+                  </xsd:sequence>
+                  <xsd:attribute name="name" type="xsd:string" msdata:Ordinal="0" />
+                  <xsd:attribute name="type" type="xsd:string" minOccurs="0" msdata:Ordinal="3" />
+                  <xsd:attribute name="mimetype" type="xsd:string" minOccurs="0" msdata:Ordinal="4" />
+                </xsd:complexType>
+              </xsd:element>
+            </xsd:choice>
+          </xsd:complexType>
+        </xsd:element>
+      </xsd:schema>
+      <resheader name="resmimetype">
+        <value>text/microsoft-resx</value>
+      </resheader>
+      <resheader name="version">
+        <value>2.0</value>
+      </resheader>
+      <resheader name="reader">
+        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+      </resheader>
+      <resheader name="writer">
+        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+      </resheader>
+    </root>
